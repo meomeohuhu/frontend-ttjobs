@@ -121,6 +121,16 @@ export const toolsCatalog = [
     to: "/tools/interview-questions"
   },
   {
+    id: "career-roadmap",
+    slug: "career-roadmap",
+    group: "career",
+    icon: "trend",
+    title: "Lộ trình nghề nghiệp AI",
+    summary: "Phân tích kỹ năng, MBTI và kinh nghiệm để đề xuất lộ trình 12 tháng.",
+    badge: "AI",
+    to: "/career-roadmap"
+  },
+  {
     id: "salary-lookup",
     slug: "salary-lookup",
     group: "career",

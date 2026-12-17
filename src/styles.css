@@ -10592,6 +10592,35 @@ button.recruiter-table-row {
   justify-content: center;
   flex-wrap: nowrap;
   white-space: nowrap;
+  min-width: 0;
+}
+
+@media (max-width: 1380px) {
+  .topcv-header {
+    padding: 16px 24px;
+    gap: 12px;
+  }
+
+  .topcv-nav {
+    gap: 12px;
+  }
+
+  .topcv-actions {
+    gap: 8px;
+  }
+
+  .header-auth-group {
+    gap: 8px;
+  }
+
+  .btn-auth {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+
+  .btn-recruiter {
+    margin-left: 0;
+  }
 }
 
 .nav-item {

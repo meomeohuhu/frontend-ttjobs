@@ -81,6 +81,7 @@ root.render(
         <Route path="/tools/salary-lookup" element={<SalaryLookup />} />
         <Route path="/career-guide" element={<CareerGuide />} />
         <Route path="/career-roadmap" element={<CareerRoadmap />} />
+        <Route path="/tools/career-roadmap" element={<Navigate to="/career-roadmap" replace />} />
         <Route path="/api/ai/career-roadmap" element={<Navigate to="/career-roadmap" replace />} />
         <Route path="/community" element={<Community />} />
         <Route path="/career-guide/:slug" element={<CareerGuide />} />
@@ -95,6 +96,10 @@ root.render(
         />
         <Route path="/user/saved" element={<SavedJobs />} />
         <Route path="/user/applied" element={<AppliedJobs />} />
+        <Route
+          path="/user/matching-jobs"
+          element={<Navigate to="/user/matching" replace />}
+        />
         <Route
           path="/user/matching"
           element={
@@ -346,6 +351,7 @@ root.render(
         />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>
     </BrowserRouter>

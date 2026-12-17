@@ -88,18 +88,49 @@ const JobDetail = () => {
       try {
         const data = await apiRequest(`/api/jobs/${id}`, { skipAuth: true });
         if (!active) return;
-        setJob(data);
+        let enrichedJob = data;
+        if (localStorage.getItem(TOKEN_KEY)) {
+          try {
+            const me = await apiRequest("/api/users/me");
+            if (String(me?.role || "").toUpperCase() === "CANDIDATE") {
+              const recs = await apiRequest("/api/recommendations/job-needs").catch(() => []);
+              const matched = Array.isArray(recs)
+                ? recs.find((item) => String(item.id) === String(data?.id))
+                : null;
+              if (matched?.matchScore) {
+                enrichedJob = {
+                  ...data,
+                  matchScore: matched.matchScore,
+                  matchReasons: matched.matchReasons || [],
+                  matchReason: matched.matchReason || ""
+                };
+              }
+            }
+          } catch {
+            // Keep public job data if recommendation enrichment fails.
+          }
+        }
+        if (!active) return;
+        setJob(enrichedJob);
+
+        let related = [];
         if (data?.jobType) {
-          const related = await apiRequest(
+          related = await apiRequest(
             `/api/jobs/search?jobType=${encodeURIComponent(data.jobType)}`,
             { skipAuth: true }
-          );
-          if (active) {
-            const filtered = Array.isArray(related)
-              ? related.filter((item) => item.id !== data.id).slice(0, 6)
-              : [];
-            setRelatedJobs(filtered);
-          }
+          ).catch(() => []);
+        }
+        let filtered = Array.isArray(related)
+          ? related.filter((item) => item.id !== data.id).slice(0, 6)
+          : [];
+        if (filtered.length === 0) {
+          const fallback = await apiRequest("/api/jobs?sort=latest&size=8", { skipAuth: true }).catch(() => []);
+          filtered = Array.isArray(fallback)
+            ? fallback.filter((item) => item.id !== data.id).slice(0, 6)
+            : [];
+        }
+        if (active) {
+          setRelatedJobs(filtered);
         }
         await loadMyApplications();
       } catch (err) {
