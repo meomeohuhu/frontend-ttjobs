@@ -422,7 +422,13 @@ const InterviewRoom = () => {
         <div className={`interview-video-stage ${remoteConnected ? "has-remote" : ""}`}>
           <video ref={remoteVideoRef} className="interview-remote-video" autoPlay playsInline />
           <div className="interview-waiting-state">
-            <strong>{room?.status === "ENDED" ? "Phòng đã kết thúc" : "Đang chờ người còn lại"}</strong>
+            <strong>
+              {!room
+                ? "Đang chuẩn bị phòng..."
+                : room.status === "ENDED"
+                  ? "Phòng đã kết thúc"
+                  : "Đang chờ người còn lại"}
+            </strong>
           </div>
           <div className="interview-local-video-wrap">
             <video ref={localVideoRef} className="interview-local-video" autoPlay playsInline muted />

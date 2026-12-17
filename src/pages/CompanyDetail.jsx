@@ -237,8 +237,7 @@ const CompanyDetail = () => {
   const savedJobCount = Number(company?.savedJobCount || 0);
   const visibleJobCount = searchTouched ? displayJobs.length : jobCount;
   const heroPills = [
-    hasText(company?.industry) ? company.industry : null,
-    hasText(company?.website) ? company.website : null
+    hasText(company?.industry) ? company.industry : null
   ].filter(Boolean);
   const displayFollowerCount = Number.isFinite(Number(followerCount)) ? Number(followerCount) : 0;
 

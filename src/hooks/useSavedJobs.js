@@ -22,7 +22,11 @@ export function useSavedJobs() {
     setLoading(true);
     setError("");
     try {
-      await apiRequest("/api/users/me");
+      const me = await apiRequest("/api/users/me");
+      if (String(me?.role || "").toUpperCase() !== "CANDIDATE") {
+        setSavedJobs([]);
+        return;
+      }
       const data = await apiRequest("/api/saved-jobs");
       setSavedJobs(Array.isArray(data) ? data : []);
     } catch (err) {

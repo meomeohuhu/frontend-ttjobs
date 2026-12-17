@@ -20,6 +20,8 @@ const Home = () => {
   const [latestJobs, setLatestJobs] = useState([]);
   const [personalizedJobs, setPersonalizedJobs] = useState([]);
   const [personalizedConfigured, setPersonalizedConfigured] = useState(false);
+  const [isCandidate, setIsCandidate] = useState(true);
+  const [userRole, setUserRole] = useState("");
   const [bestLoading, setBestLoading] = useState(true);
   const [highlightLoading, setHighlightLoading] = useState(true);
   const [latestLoading, setLatestLoading] = useState(true);
@@ -103,6 +105,8 @@ const Home = () => {
       if (!isLoggedIn) {
         setPersonalizedJobs([]);
         setPersonalizedConfigured(false);
+        setIsCandidate(true);
+        setUserRole("");
         setPersonalizedError("");
         setPersonalizedLoading(false);
         return;
@@ -111,7 +115,23 @@ const Home = () => {
       setPersonalizedLoading(true);
       setPersonalizedError("");
       try {
-        await apiRequest("/api/users/me");
+        const me = await apiRequest("/api/users/me");
+        const role = String(me?.role || "").toUpperCase();
+        const candidateRole = role === "CANDIDATE";
+        if (active) {
+          setUserRole(role);
+        }
+        if (!candidateRole) {
+          if (active) {
+            setIsCandidate(false);
+            setPersonalizedJobs([]);
+            setPersonalizedConfigured(false);
+          }
+          return;
+        }
+        if (active) {
+          setIsCandidate(true);
+        }
         const [preferenceData, jobsData] = await Promise.all([
           apiRequest("/api/job-needs/preferences"),
           apiRequest("/api/recommendations/job-needs")
@@ -154,7 +174,7 @@ const Home = () => {
   return (
     <div className="topcv-shell">
       <HomeHeader />
-      <AnnouncementBar />
+      <AnnouncementBar isLoggedIn={isLoggedIn} userRole={userRole} />
       <HeroSearch />
       <BrandsSection />
       <HighlightJobsSection
@@ -181,16 +201,18 @@ const Home = () => {
         savingIds={savingIds}
         onToggleSave={handleToggleSave}
       />
-      <PersonalizedJobsSection
-        jobs={personalizedJobs}
-        loading={personalizedLoading}
-        error={personalizedError}
-        isLoggedIn={isLoggedIn}
-        hasConfiguredNeeds={personalizedConfigured}
-        savedIdSet={savedIdSet}
-        savingIds={savingIds}
-        onToggleSave={handleToggleSave}
-      />
+      {isCandidate ? (
+        <PersonalizedJobsSection
+          jobs={personalizedJobs}
+          loading={personalizedLoading}
+          error={personalizedError}
+          isLoggedIn={isLoggedIn}
+          hasConfiguredNeeds={personalizedConfigured}
+          savedIdSet={savedIdSet}
+          savingIds={savingIds}
+          onToggleSave={handleToggleSave}
+        />
+      ) : null}
       <TopCategoriesSection />
       <FloatingActions />
       <Footer />

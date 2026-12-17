@@ -8199,9 +8199,11 @@ textarea {
   left: 50%;
   bottom: 22px;
   transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
   display: flex;
   gap: 10px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   padding: 10px;
   border: 1px solid rgba(226, 232, 240, .18);
@@ -8211,6 +8213,7 @@ textarea {
 }
 
 .interview-toolbar button {
+  white-space: nowrap;
   min-height: 42px;
   padding: 0 16px;
   border: 0;
@@ -10580,11 +10583,15 @@ button.recruiter-table-row {
 }
 
 .topcv-header {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
   padding: 18px var(--home-shell-padding);
 }
 
 .topcv-nav {
   justify-content: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .nav-item {
@@ -11336,6 +11343,7 @@ button.recruiter-table-row {
 
 .topcv-nav {
   gap: 10px;
+  flex-wrap: nowrap;
 }
 
 .nav-item {

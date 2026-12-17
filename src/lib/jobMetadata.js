@@ -27,11 +27,8 @@ export const fallbackJobMetadata = {
     { value: "ENTRY", label: "Entry/Fresher" },
     { value: "Junior", label: "Junior" },
     { value: "MID", label: "Middle" },
-    { value: "Mid", label: "Middle" },
     { value: "SENIOR", label: "Senior" },
-    { value: "Senior", label: "Senior" },
-    { value: "LEAD", label: "Lead" },
-    { value: "Lead", label: "Lead" }
+    { value: "LEAD", label: "Lead" }
   ],
   locationsFallback: [
     {
@@ -84,7 +81,8 @@ export const loadJobMetadata = async () => {
 
 export const getOptionLabel = (options, value, fallback = "") => {
   if (!value) return fallback;
-  return options.find((option) => option.value === value)?.label || value;
+  const target = String(value).toLowerCase();
+  return options.find((option) => String(option.value).toLowerCase() === target)?.label || value;
 };
 
 export const mergeCategoryStats = (metadataCategories, categoryStats) => {
